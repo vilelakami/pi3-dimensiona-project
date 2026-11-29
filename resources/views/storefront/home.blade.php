@@ -1,71 +1,89 @@
 @extends('layouts.storefront', ['title' => 'Início'])
 
 @section('content')
-<section class="hero">
-    <div class="container hero__grid">
+@if ($categories->isNotEmpty() && $categories->first()->image_url)
+    <img src="{{ $categories->first()->image_url }}" alt="" aria-hidden="true" class="hidden">
+@endif
+<section class="grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
+    <div>
+        <span class="inline-flex items-center gap-2 rounded-full border border-navy/20 bg-white/70 px-4 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-navy uppercase">Ideias que ganham forma</span>
+        <h1 class="mt-5 text-4xl leading-[1.05] font-bold tracking-tight sm:text-5xl lg:text-6xl">
+            <span class="block text-transparent [-webkit-text-stroke:1.5px_#010f37]">Dê vida às suas</span>
+            <span class="block text-navy">ideias em 3D</span>
+        </h1>
+        <p class="mt-5 max-w-xl text-sm leading-relaxed text-muted">Explore peças e produtos feitos com tecnologia de impressão 3D, com cuidado em cada detalhe.</p>
+        <div class="mt-8">
+            <x-ui.link href="{{ route('products.index') }}" size="lg">Ver catálogo</x-ui.link>
+        </div>
+    </div>
+
+    <div data-carousel class="relative min-w-0 rounded-3xl bg-navy/5 p-2 shadow-[0_18px_50px_rgba(1,15,55,0.12)] sm:p-3">
+        <div data-carousel-track class="flex snap-x snap-mandatory gap-2 overflow-x-auto rounded-3xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-3">
+            @foreach ([
+                ['Impressão 3D', 'Peças feitas com precisão e cuidado em cada detalhe.'],
+                ['Cada detalhe importa', 'Sua ideia ganha volume com tecnologia e criatividade.'],
+                ['Entrega para todo o Brasil', 'Escolha, compre e acompanhe seu pedido de perto.'],
+            ] as $slide)
+                <div data-carousel-slide class="relative shrink-0 snap-center basis-full overflow-hidden rounded-3xl bg-gradient-to-br from-aqua via-bg to-mist">
+                    <img src="{{ asset('images/dimensiona/placeholder.svg') }}" alt="{{ $slide[0] }}" class="aspect-[4/3] w-full object-contain p-8 opacity-70">
+                    <div class="absolute inset-x-4 bottom-4 rounded-2xl bg-navy/85 px-4 py-3 text-white backdrop-blur">
+                        <p class="text-sm font-semibold">{{ $slide[0] }}</p>
+                        <p class="mt-1 text-xs text-white/75">{{ $slide[1] }}</p>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+        <button data-carousel-prev type="button" aria-label="Slide anterior"
+                class="absolute top-1/2 left-4 inline-grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/60 bg-navy/55 text-white transition hover:bg-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue sm:left-6">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button data-carousel-next type="button" aria-label="Próximo slide"
+                class="absolute top-1/2 right-4 inline-grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/60 bg-navy/55 text-white transition hover:bg-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue sm:right-6">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+        <div class="mt-3 flex items-center justify-center gap-2" aria-label="Escolher slide">
+            @foreach ([1, 2, 3] as $slideIndex)
+                <button data-carousel-dot data-carousel-index="{{ $slideIndex - 1 }}" type="button" aria-label="Ir para o slide {{ $slideIndex }}" @if ($slideIndex === 1) aria-current="true" @endif
+                        class="size-2.5 rounded-full bg-navy/25 transition hover:bg-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue aria-[current=true]:w-6 aria-[current=true]:bg-navy"></button>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+<section aria-label="Diferenciais" class="mt-16 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
+    @foreach ([
+        ['Impressão 3D', 'Peças feitas com precisão'],
+        ['Vários materiais', 'Opções para diferentes projetos'],
+        ['Compra simples', 'Catálogo fácil de explorar'],
+        ['Suporte', 'Estamos aqui para ajudar'],
+    ] as $differential)
+        <div class="rounded-3xl border border-aqua bg-white/80 p-4 shadow-sm sm:p-5">
+            <strong class="block text-sm font-semibold text-navy">{{ $differential[0] }}</strong>
+            <span class="mt-1 block text-xs text-muted">{{ $differential[1] }}</span>
+        </div>
+    @endforeach
+</section>
+
+<section class="mt-16">
+    <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
-            <span class="pill-new">Impressão 3D</span>
-            <h1 class="hero__title">Ideias que ganham forma</h1>
-            <p class="hero__text">Explore peças e produtos feitos com tecnologia de impressão 3D, com cuidado em cada detalhe.</p>
-            <div class="btn-row">
-                <a href="{{ route('products.index') }}" class="btn btn--primary">Ver catálogo</a>
-                <a href="{{ route('storefront.about') }}#como-funciona" class="btn btn--outline">Como funciona</a>
-            </div>
-            <div class="hero__pills"><span>FDM</span><span>SLA</span><span>MSLA</span></div>
+            <span class="text-xs font-semibold tracking-[0.14em] text-teal uppercase">Acabaram de chegar</span>
+            <h2 class="mt-1 text-2xl font-semibold text-navy sm:text-3xl">Produtos em destaque</h2>
         </div>
-        <div class="hero__media"><img src="{{ asset('images/dimensiona/placeholder.svg') }}" alt="Ilustração de uma peça criada em impressão 3D"></div>
+        <a href="{{ route('products.index') }}" class="inline-flex min-h-11 items-center gap-1 rounded-full px-3 text-xs font-semibold text-navy transition hover:bg-aqua/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue">Ver catálogo <span aria-hidden="true">›</span></a>
     </div>
-</section>
-
-<section class="features" aria-label="Diferenciais">
-    <div class="feature"><strong>Impressão 3D</strong><span>Peças feitas com precisão</span></div>
-    <div class="feature"><strong>Vários materiais</strong><span>Opções para diferentes projetos</span></div>
-    <div class="feature"><strong>Compra simples</strong><span>Catálogo fácil de explorar</span></div>
-    <div class="feature"><strong>Suporte</strong><span>Estamos aqui para ajudar</span></div>
-</section>
-
-<section class="section">
-    <div class="container">
-        <div class="section__head"><h2 class="section__title">Categorias</h2><a href="{{ route('categories.index') }}" class="section__link">Ver todas</a></div>
-        <div class="cat-grid">
-            @forelse ($categories as $category)
-                <a href="{{ route('products.index', ['category' => $category->id]) }}" class="cat-card">
-                    @if ($category->image_url)
-                        <img class="cat-card__img object-cover" src="{{ $category->image_url }}" alt="">
-                    @else
-                        <span class="cat-card__img" aria-hidden="true">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-                    @endif
-                    {{ $category->name }}
-                    <span class="cat-card__desc">{{ $category->products_count }} produtos</span>
-                </a>
-            @empty
-                <p class="text-muted">As categorias serão exibidas aqui em breve.</p>
-            @endforelse
-        </div>
+    <div class="mt-6 grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3">
+        @forelse ($products as $product)
+            <x-storefront.product-card :product="$product" :forceNewBadge="true" />
+        @empty
+            <p class="col-span-full rounded-3xl border border-aqua bg-white p-6 text-sm text-muted">Ainda não há produtos cadastrados.</p>
+        @endforelse
     </div>
-</section>
-
-<section class="section section--alt">
-    <div class="container">
-        <div class="section__head"><h2 class="section__title">Produtos em destaque</h2><a href="{{ route('products.index') }}" class="section__link">Ver catálogo</a></div>
-        <div class="product-grid">
-            @forelse ($products as $product)
-                <x-storefront.product-card :product="$product" />
-            @empty
-                <p class="text-muted">Ainda não há produtos cadastrados.</p>
-            @endforelse
-        </div>
+    <div class="mt-10 flex justify-center">
+        <x-ui.link href="{{ route('products.index') }}" variant="outline" size="lg">
+            Ver mais
+            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </x-ui.link>
     </div>
-</section>
-
-<section class="section">
-    <div class="container split">
-        <div class="split__media"><img src="{{ asset('images/dimensiona/placeholder.svg') }}" alt="Peça geométrica produzida por impressão 3D"></div>
-        <div><span class="eyebrow">Tecnologia e criatividade</span><h2>Do projeto à peça pronta</h2><p>Conheça as tecnologias e os materiais que usamos para transformar ideias em produtos.</p><a href="{{ route('storefront.about') }}#tecnologias" class="btn btn--primary">Saiba mais</a></div>
-    </div>
-</section>
-
-<section class="section section--deep newsletter">
-    <div class="container"><img src="{{ asset('images/dimensiona/logo.svg') }}" alt="" width="28" height="28"><h2>Encontre seu próximo projeto</h2><p>Explore nosso catálogo e descubra o que a impressão 3D pode criar.</p><a class="btn btn--primary" href="{{ route('products.index') }}">Explorar catálogo</a></div>
 </section>
 @endsection

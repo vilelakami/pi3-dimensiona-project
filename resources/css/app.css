@@ -1,9 +1,29 @@
 @import 'tailwindcss';
 
+/*
+ * O Tailwind v4 varre sozinho o projeto atrás de classes (blades, JS...),
+ * mas IGNORA o que está no .gitignore. Por isso a pasta abaixo precisa ser
+ * liberada manualmente: é onde o Laravel guarda as views compiladas.
+ */
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+/*
+ * Aqui entram os "design tokens" da marca (cores, fontes, espaçamentos).
+ * Tudo que você declarar em --color-*, --font-*, etc. vira classe utilitária
+ * (ex.: --color-brand-500 => bg-brand-500, text-brand-500, border-brand-500).
+ */
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-bg: #eefeff;
+    --color-navy: #010f37;
+    --color-aqua: #b3e8ec;
+    --color-mist: #b3dadd;
+    --color-teal: #00a6b2;
+    --color-blue: #0c8ce9;
+    --color-red: #ff0000;
+    --color-muted: #858f90;
+    --color-overlay: #939d9e;
 }
