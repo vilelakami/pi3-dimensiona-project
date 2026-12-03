@@ -173,6 +173,9 @@
             <p>{{ session('success') }}</p>
         </div>
     @endif
+    @if (session('error'))
+        <div><p role="alert">{{ session('error') }}</p></div>
+    @endif
     @yield('content')
 </main>
 

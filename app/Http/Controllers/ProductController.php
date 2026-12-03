@@ -131,6 +131,10 @@ class ProductController extends Controller
     // função que deleta um produto
     public function destroy(Product $product)
     {
+        if ($product->orderItems()->exists()) {
+            return back()->with('error', 'Este produto já foi vendido em pedidos e não pode ser excluído. Zere o estoque para escondê-lo da loja.');
+        }
+
         if ($product->image && ! str_starts_with($product->image, 'supabase:')) {
             Storage::disk('public')->delete($product->image);
         }
