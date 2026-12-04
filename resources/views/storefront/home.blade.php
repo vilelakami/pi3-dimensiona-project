@@ -20,12 +20,12 @@
     <div data-carousel class="relative min-w-0 rounded-3xl bg-navy/5 p-2 shadow-[0_18px_50px_rgba(1,15,55,0.12)] sm:p-3">
         <div data-carousel-track class="flex snap-x snap-mandatory gap-2 overflow-x-auto rounded-3xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-3">
             @foreach ([
-                ['Impressão 3D', 'Peças feitas com precisão e cuidado em cada detalhe.'],
-                ['Cada detalhe importa', 'Sua ideia ganha volume com tecnologia e criatividade.'],
-                ['Entrega para todo o Brasil', 'Escolha, compre e acompanhe seu pedido de perto.'],
+                ['Impressão 3D', 'Peças feitas com precisão e cuidado em cada detalhe.', 'images/home/slide-2.webp'],
+                ['Cada detalhe importa', 'Sua ideia ganha volume com tecnologia e criatividade.', 'images/home/slide-4.webp'],
+                ['Entrega para todo o Brasil', 'Escolha, compre e acompanhe seu pedido de perto.', 'images/home/slide-5.webp'],
             ] as $slide)
                 <div data-carousel-slide class="relative shrink-0 snap-center basis-full overflow-hidden rounded-3xl bg-gradient-to-br from-aqua via-bg to-mist">
-                    <img src="{{ asset('images/dimensiona/placeholder.svg') }}" alt="{{ $slide[0] }}" class="aspect-[4/3] w-full object-contain p-8 opacity-70">
+                    <img src="{{ asset($slide[2]) }}" alt="{{ $slide[0] }}" class="aspect-[4/3] w-full object-cover" @if (! $loop->first) loading="lazy" @endif>
                     <div class="absolute inset-x-4 bottom-4 rounded-2xl bg-navy/85 px-4 py-3 text-white backdrop-blur">
                         <p class="text-sm font-semibold">{{ $slide[0] }}</p>
                         <p class="mt-1 text-xs text-white/75">{{ $slide[1] }}</p>

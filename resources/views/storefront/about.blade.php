@@ -20,7 +20,7 @@
 
 <section class="mt-14 grid items-center gap-8 lg:grid-cols-2">
     <div class="overflow-hidden rounded-3xl border border-aqua bg-white p-4 shadow-sm">
-        <img src="{{ asset('images/dimensiona/placeholder.svg') }}" alt="Peças produzidas em impressão 3D" class="aspect-[4/3] w-full rounded-3xl bg-mist/40 object-contain p-6">
+        <img src="{{ asset('images/about/slide-3.webp') }}" alt="Peças produzidas em impressão 3D" class="aspect-[4/3] w-full rounded-3xl bg-mist/40 object-contain p-6">
     </div>
     <div>
         <span class="text-xs font-semibold tracking-[0.14em] text-teal uppercase">Nossa proposta</span>
@@ -64,7 +64,7 @@
         </ol>
     </div>
     <div class="overflow-hidden rounded-3xl border border-aqua bg-white p-4 shadow-sm">
-        <img src="{{ asset('images/dimensiona/placeholder.svg') }}" alt="Peças impressas em 3D" class="aspect-square w-full rounded-3xl bg-mist/40 object-contain p-6">
+        <img src="{{ asset('images/about/slide-3.webp') }}" alt="Peças impressas em 3D" class="aspect-square w-full rounded-3xl bg-mist/40 object-contain p-6">
     </div>
 </section>
 
