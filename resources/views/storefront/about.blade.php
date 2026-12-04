@@ -64,7 +64,7 @@
         </ol>
     </div>
     <div class="overflow-hidden rounded-3xl border border-aqua bg-white p-4 shadow-sm">
-        <img src="{{ asset('images/about/slide-3.webp') }}" alt="Peças impressas em 3D" class="aspect-square w-full rounded-3xl bg-mist/40 object-contain p-6">
+        <img src="{{ asset('images/about/slide-1.webp') }}" alt="Peças impressas em 3D" class="aspect-square w-full rounded-3xl bg-mist/40 object-contain p-6">
     </div>
 </section>
 
