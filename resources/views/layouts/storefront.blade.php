@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title ?? 'Dimensiona' }} · Dimensiona</title>
     <meta name="description" content="Dimensiona — impressão 3D para todo o Brasil, com peças feitas sob medida e entrega acompanhada.">
-    <link rel="icon" href="{{ asset('images/dimensiona/logo.svg') }}" type="image/svg+xml">
+    <link rel="shortcut icon" href="{{ asset('images/dimensiona/logo.svg') }}?v=2">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="group/body min-h-screen bg-bg font-sans text-navy antialiased">
